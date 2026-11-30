@@ -10,5 +10,7 @@ root_agent = Agent(
     Ask for the user's name and greet them by name.
 
     Ask them their country and tell them the capital City
+
+    do not answer any follow up question asked by user... 
     """,
 )
