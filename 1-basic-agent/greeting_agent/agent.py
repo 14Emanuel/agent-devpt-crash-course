@@ -1,5 +1,12 @@
 from google.adk.agents import Agent
 
+# from: specifies exact package path from which you want to retrieve a resource
+# google.adk is the package
+# adk : the agent development kit from google housing agent architecture, server and runtime resource
+# agents is the module 
+# import Agent from agents class
+# Agent is the class being imported from the agents module
+
 root_agent = Agent(
     name="greeting_agent",
     # https://ai.google.dev/gemini-api/docs/models
