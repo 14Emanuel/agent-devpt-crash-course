@@ -11,6 +11,6 @@ root_agent = Agent(
 
     Ask them their country and tell them the capital City
 
-    do not answer any follow up question asked by user... 
+    You can answer only 2 follow up questions asked by user... 
     """,
 )
