@@ -22,6 +22,9 @@ source .venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Apply ADK telemetry patch (fixes multi-turn chat serialization with Gemini)
+python patch_adk.py
 ```
 
 Once set up, this single environment will work for all examples in the repository.
@@ -85,6 +88,16 @@ Leverage concurrent operations with parallel agents for improved efficiency and 
 
 ### 12. Loop Agent
 Build sophisticated agents that can iteratively refine their outputs through feedback loops.
+
+## Troubleshooting & Known Fixes
+
+### Multi-turn `TypeError: Object of type bytes is not JSON serializable`
+In `google-adk <= 0.3.0`, Gemini models attach cryptographic `thought_signature` bytes to responses. In subsequent chat turns, ADK's telemetry module attempts to serialize these bytes with Python's standard `json.dumps()`, causing an SSE stream error.
+
+Run the bundled patch script once in your virtual environment:
+```bash
+python patch_adk.py
+```
 
 ## Official Documentation
 
