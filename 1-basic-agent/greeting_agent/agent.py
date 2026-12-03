@@ -1,4 +1,6 @@
-from google.adk.agents import Agent
+#import agent class from google adk
+# this is the central brain giving the agent blueprint..
+from google.adk.agents import LlmAgent 
 
 # from: specifies exact package path from which you want to retrieve a resource
 # google.adk is the package
@@ -7,7 +9,10 @@ from google.adk.agents import Agent
 # import Agent from agents class
 # Agent is the class being imported from the agents module
 
-root_agent = Agent(
+# root agent - this is the entry point to all the request yu gonna be 
+# sending out to other agents
+
+root_agent = LlmAgent(
     name="greeting_agent",
     # https://ai.google.dev/gemini-api/docs/models
     model="gemini-3.5-flash-lite",
