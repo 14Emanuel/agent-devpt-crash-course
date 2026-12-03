@@ -1,6 +1,6 @@
 #import agent class from google adk
-# this is the central brain giving the agent blueprint..
-from google.adk.agents import LlmAgent 
+# this is the central brain giving the agent blueprint.. top priority import
+from google.adk.agents import Agent 
 
 # from: specifies exact package path from which you want to retrieve a resource
 # google.adk is the package
@@ -12,10 +12,10 @@ from google.adk.agents import LlmAgent
 # root agent - this is the entry point to all the request yu gonna be 
 # sending out to other agents
 
-root_agent = LlmAgent(
+root_agent = Agent(
     name="greeting_agent",
     # https://ai.google.dev/gemini-api/docs/models
-    model="gemini-3.5-flash-lite",
+    # model="gemini-3.5-flash-lite",
     description="Greeting agent",
     instruction="""
     You are a helpful assistant that greets the user. 
