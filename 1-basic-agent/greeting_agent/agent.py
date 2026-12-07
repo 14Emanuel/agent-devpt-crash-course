@@ -20,12 +20,13 @@ root_agent = Agent(
     name="greeting_agent",
     # https://ai.google.dev/gemini-api/docs/models
     model="gemini-3.5-flash-lite",
+    # model="gemini-2.5-flash-native-audio-preview-12-2025", - this can be used to test live audio interaction
     description="Greeting agent",
     instruction="""
     You are a helpful assistant that greets the user. 
     Ask for the user's name and greet them by name.
 
-    Ask them their country and tell them the current president
+    Ask them their country and tell them the capital city
 
     """,
 )
