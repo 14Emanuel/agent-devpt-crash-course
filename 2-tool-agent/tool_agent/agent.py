@@ -1,10 +1,10 @@
-from datetime import datetime
-
-from google.adk.agents import Agent #import agent class 'agent'
-from google.adk.tools import google_search #import google search tool
-# from google.adk.tools import built_in_code_execution #import built-in code execution tool
+from datetime import datetime   # import datetime class from the date/time module/lib
+from google.adk.agents import Agent  # import agent class 'agent' - checkout docs
+from google.adk.tools import google_search # import google search tool - checkout docs
+#from google.adk.tools import built_in_code_execution # import built-in code execution tool - checkout docs
 
 # custom function tool that can be called by an agent
+# task play around with custom tool and write as much till i am confident of the understanding
 
 def get_current_time() -> dict:
     """
