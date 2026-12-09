@@ -22,8 +22,8 @@ root_agent = Agent(
     You are a helpful assistant that can use the following tools:
     - google_search
     """,
-    tools=[google_search],
+    #tools=[google_search],
     # tools=[built_in_code_execution],
-    # tools=[get_current_time],
+    tools=[get_current_time],
     # tools=[google_search, get_current_time], # <--- Doesn't work
 )
