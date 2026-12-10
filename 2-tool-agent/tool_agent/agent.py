@@ -1,5 +1,7 @@
 from datetime import datetime   # import datetime class from the date/time module/lib
 from google.adk.agents import Agent  # import agent class 'agent' - checkout docs
+
+# google.adk.tools is the module/library for tools that can be used by an agent
 from google.adk.tools import google_search # import google search tool - checkout docs
 from google.adk.code_executors import BuiltInCodeExecutor # import built-in code executor - checkout docs
 
