@@ -34,10 +34,10 @@ root_agent = Agent(
     description="Tool agent",
     instruction="""
     You are a helpful assistant that can use the following tools:
-    - get_user_choice
+    - google_map_grounding
     """,
-    tools=[get_user_choice],
-    # tools = [google_maps_grounding]
+    # tools=[get_user_choice],
+    tools = [google_maps_grounding]
     # tools=[google_search],
     # code_executor=BuiltInCodeExecutor(),
     # tools=[get_current_time],
