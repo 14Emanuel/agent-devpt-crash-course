@@ -35,12 +35,13 @@ root_agent = Agent(
     description="Tool agent",
     instruction="""
     You are a helpful assistant that can use the following tools:
-    - code_executor
+    - google_search
+    - get_user_choice
     """,
     # tools=[get_user_choice],
-    # tools = [google_maps_grounding]
+    #tools = [google_maps_grounding]
     # tools=[google_search],
-    code_executor=BuiltInCodeExecutor(),
+    # code_executor=BuiltInCodeExecutor(),
     # tools=[get_current_time],
-    # tools=[google_search, get_current_time], # <--- Doesn't work
+    tools=[google_search, get_user_choice], # <--- Doesn't work
 )
