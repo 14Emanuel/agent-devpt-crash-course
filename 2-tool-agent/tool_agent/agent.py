@@ -14,6 +14,12 @@ from google.adk.tools.google_maps_grounding_tool import google_maps_grounding # 
 # custom function tool that can be called by an agent
 # task play around with custom tool and write as much till i am confident of the understanding
 
+# declaring a custom function tool.. you ought to::
+# 1. Declare the function
+# 2. * Define a docstring - why?
+# 3. Type hint the function
+# 4. * Return the function as a dict - why?
+
 def get_current_time() -> dict:
     """
     Get the current time in the format YYYY-MM-DD HH:MM:SS
