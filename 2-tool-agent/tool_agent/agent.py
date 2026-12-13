@@ -1,47 +1,48 @@
-#import depencies...
+from datetime import datetime
 
-from datetime import datetime   # import datetime class from the date/time module/lib
-from google.adk.agents import Agent  # import agent class 'agent' - checkout docs
+from google.adk.agents import Agent
+from google.adk.tools import get_user_choice, google_search
+from google.adk.tools.agent_tool import AgentTool
 
-# google.adk.tools is the module/library for tools that can be used by an agent
-
-from google.adk.tools import get_user_choice # import get_user_choice tool - checkout docs
-from google.adk.tools.google_maps_grounding_tool import google_maps_grounding # import google maps grounding tool - checkout docs
-
-from google.adk.tools import google_search # import google search tool - checkout docs
-from google.adk.code_executors import BuiltInCodeExecutor # import built-in code executor - checkout docs
-
-# custom function tool that can be called by an agent
-# task play around with custom tool and write as much till i am confident of the understanding
-
-# declaring a custom function tool.. you ought to::
-# 1. Declare the function
-# 2. * Define a docstring - why?
-# 3. Type hint the function
-# 4. * Return the function as a dict - why?
 
 def get_current_time() -> dict:
     """
-    Get the current time in the format YYYY-MM-DD HH:MM:SS
+    Get the current time in the format YYYY-MM-DD HH:MM:SS.
     """
     return {
         "current_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
+
+search_agent = Agent(
+    name="search_agent",
+    model="gemini-2.0-flash",
+    description="Searches the web for up-to-date information using Google Search.",
+    instruction="""
+    You are a web search specialist.
+    Use the google_search tool to find accurate, up-to-date information for the user's request
+    and return a clear, concise summary of what you found.
+    """,
+    tools=[google_search],
+)
+
+
 root_agent = Agent(
     name="tool_agent",
-    model="gemini-robotics-er-2-preview",
-    # model = "gemini-3.5-flash-lite",
-    description="Tool agent",
+    model="gemini-2.0-flash",
+    description="Coordinator agent that combines AgentTool with custom and interactive function tools.",
     instruction="""
-    You are a helpful assistant that can use the following tools:
-    - google_search
-    - get_user_choice
+    You are a helpful assistant with access to the following tools:
+    - search_agent: Use this to look up current or web-based information.
+    - get_current_time: Use this to check the current date and time.
+    - get_user_choice: Use this when you want the user to pick from specific options.
+
+    Use search_agent whenever you need live web information, and combine its results
+    with your other tools as needed.
     """,
-    # tools=[get_user_choice],
-    #tools = [google_maps_grounding]
-    # tools=[google_search],
-    # code_executor=BuiltInCodeExecutor(),
-    # tools=[get_current_time],
-    tools=[google_search, get_user_choice], # <--- Doesn't work
+    tools=[
+        AgentTool(search_agent),
+        get_current_time,
+        get_user_choice,
+    ],
 )
