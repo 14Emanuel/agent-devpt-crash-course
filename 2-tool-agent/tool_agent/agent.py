@@ -16,7 +16,7 @@ def get_current_time() -> dict:
 
 search_agent = Agent(
     name="search_agent",
-    model="gemini-2.0-flash",
+    model="gemini-robotics-er-2-preview",
     description="Searches the web for up-to-date information using Google Search.",
     instruction="""
     You are a web search specialist.
@@ -29,7 +29,7 @@ search_agent = Agent(
 
 root_agent = Agent(
     name="tool_agent",
-    model="gemini-2.0-flash",
+    model="gemini-robotics-er-2-preview",
     description="Coordinator agent that combines AgentTool with custom and interactive function tools.",
     instruction="""
     You are a helpful assistant with access to the following tools:
@@ -43,6 +43,5 @@ root_agent = Agent(
     tools=[
         AgentTool(search_agent),
         get_current_time,
-        get_user_choice,
     ],
 )
