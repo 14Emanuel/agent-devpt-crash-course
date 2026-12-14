@@ -41,6 +41,19 @@ code_execution_agent = Agent(
 )
 
 
+user_choice_agent = Agent(
+    name="user_choice_agent",
+    model="gemini-robotics-er-2-preview",
+    description="Prompts the user to choose from a list of specific options.",
+    instruction="""
+    You are an interactive choice specialist.
+    Use the get_user_choice tool whenever the user needs to pick from explicit options,
+    and return the user's selected choice clearly.
+    """,
+    tools=[get_user_choice],
+)
+
+
 root_agent = Agent(
     name="tool_agent",
     model="gemini-robotics-er-2-preview",
@@ -49,14 +62,16 @@ root_agent = Agent(
     You are a helpful assistant with access to the following tools:
     - search_agent: Use this to look up current or web-based information.
     - code_execution_agent: Use this to write and run Python code for calculations or data processing.
+    - user_choice_agent: Use this when you want the user to pick from specific options.
     - get_current_time: Use this to check the current date and time.
 
-    Delegate web lookups to search_agent and Python computation to code_execution_agent,
-    and combine their results with your other tools as needed.
+    Delegate web lookups to search_agent, Python computation to code_execution_agent,
+    and option selection to user_choice_agent, combining their results with your other tools as needed.
     """,
     tools=[
         AgentTool(search_agent),
-        AgentTool(code_execution_agent),
+        AgentTool(code_execution_agent), # i want to test if the root agent is able to handle 3 tool calls...
+        AgentTool(user_choice_agent),
         get_current_time,
     ],
 )
