@@ -24,8 +24,20 @@ from google.adk.models.lite_llm import LiteLlm
 
 model = LiteLlm(
     model="openrouter/meta-llama/llama-3.3-70b-instruct",
+    # model="openrouter/mistral/mistral-large-latest", - from readme suggestion
+    # model="openrouter/meta-llama/meta-llama-3-70b-instruct", - from readme suggestion
     api_key=os.getenv("OPENROUTER_API_KEY"),
 )
+
+# writing a custom get_dad_joke function
+
+def get_dad_joke():
+    jokes = [
+        "Why did the chicken cross the road? To get to the other side?"
+        "What do you call a belt made of watches? A waist of time"
+        "What do you call fake spaghetti? An impastal!"
+        "Why did the scarecrow win an award? Because he was outstanding in his field!!!"
+    ]
 
 # declaration of the root agent ci
 root_agent = Agent(
