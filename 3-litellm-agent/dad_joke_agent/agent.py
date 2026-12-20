@@ -18,9 +18,11 @@ from google.adk.models.lite_llm import LiteLlm
 # Code breakdown:
 """
 1. model = LiteLlm(...): creates an instance of the LiteLlm model adapter
-2. model= ="openrouter/openai/gpt-4.1" : Tells LiteLlm which provider and module to route request to
+2. model = "openrouter/openai/gpt-4.1" : Tells LiteLlm which provider and module to route request to
             # openrouter: routes the api call through openrouter unified gateway
 """
+
+# LiteLlm is great on God... access to 100+ models via a single api key call
 
 model = LiteLlm(
     model="openrouter/meta-llama/llama-3.3-70b-instruct",
@@ -40,6 +42,7 @@ def get_dad_joke():
 
         # these seems like sample dad jokes exmples to guide the generating agent...
     ]
+    return random.choice(jokes)
 
 # declaration of the root agent ci
 root_agent = Agent(
@@ -51,5 +54,5 @@ root_agent = Agent(
     You are a helpful assistant that can tell dad jokes. 
     Only use the tool `get_dad_joke` to tell jokes.
     """,
-    tools=[get_dad_joke], # here the tool is the custom dad joke function we declared above..
+    # tools=[get_dad_joke], # here the tool is the custom dad joke function we declared above..
 )
