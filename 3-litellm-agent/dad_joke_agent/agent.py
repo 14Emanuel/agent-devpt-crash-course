@@ -37,14 +37,19 @@ def get_dad_joke():
         "What do you call a belt made of watches? A waist of time"
         "What do you call fake spaghetti? An impastal!"
         "Why did the scarecrow win an award? Because he was outstanding in his field!!!"
+
+        # these seems like sample dad jokes exmples to guide the generating agent...
     ]
 
 # declaration of the root agent ci
 root_agent = Agent(
-    # model='gemini-3.5-flash',
-    # model="gemini-robotics-er-2-preview",
+    # so agent properties orders doesn't like really matter so much
     model=model,
-    name='root_agent',
-    description='A helpful assistant for user questions.',
-    instruction='Answer user questions to the best of your knowledge',
+    name='get_dad_joke',
+    description='Dad joke agent.',
+    instruction="""
+    You are a helpful assistant that can tell dad jokes. 
+    Only use the tool `get_dad_joke` to tell jokes.
+    """,
+    tools=[get_dad_joke], # here the tool is the custom dad joke function we declared above..
 )
