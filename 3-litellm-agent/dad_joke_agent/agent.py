@@ -10,10 +10,28 @@ from google.adk.models.lite_llm import LiteLlm
 # Lite LLM Model connector for ADK Agents to run non-gemini models.
 # when running a non-gemini model, you can't use built-in gemini models tools
 
-# declaration of the root agent
+# https://docs.litellm.ai/docs/providers/openrouter
+
+# initializes a language model wrapper using LiteLLM to connect to gpt-4.1
+# this acts as the model parameter when initializing the root agent
+
+# Code breakdown:
+"""
+1. model = LiteLlm(...): creates an instance of the LiteLlm model adapter
+2. model= ="openrouter/openai/gpt-4.1" : Tells LiteLlm which provider and module to route request to
+            # openrouter: routes the api call through openrouter unified gateway
+"""
+
+model = LiteLlm(
+    model="openrouter/openai/gpt-4.1",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+)
+
+# declaration of the root agent ci
 root_agent = Agent(
     # model='gemini-3.5-flash',
-    model="gemini-robotics-er-2-preview",
+    # model="gemini-robotics-er-2-preview",
+    model=model,
     name='root_agent',
     description='A helpful assistant for user questions.',
     instruction='Answer user questions to the best of your knowledge',
