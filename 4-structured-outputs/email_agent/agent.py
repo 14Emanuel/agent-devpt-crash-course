@@ -3,9 +3,15 @@
 # from google.adk.agents.llm_agent import Agent
 
 from google.adk.agents import LlmAgent
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field # sort of data validation import
 
-#------Define Output Schema ---
+# baseModel: Defines the schema and handles parsing/serialization
+# Field : Adds constraints, defaults, and schema metadata
+
+#---- Define Output Schema ---
+
+
+# This code defines a Pydantic data model named EmailContent
 
 class EmailContent(BaseModel):
     subject: str = Field(
@@ -17,7 +23,7 @@ class EmailContent(BaseModel):
 
 # --- Create Email Generator Agent ----
 root_agent = LlmAgent(
-    model='gemini-2.5-flash',
+    model='gemini-robotics-er-2-preview',
     name='email_agent',
     description='Generates professional emails with structured subject and body',
     instruction="""
