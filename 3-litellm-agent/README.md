@@ -43,7 +43,7 @@ This example uses the same virtual environment created in the root directory. Ma
 1. Activated the virtual environment from the root directory:
 ```bash
 # macOS/Linux:
-source ../.venv/bin/activate
+source ../.venv/bin/activatedddddddd
 # Windows CMD:
 ..\.venv\Scripts\activate.bat
 # Windows PowerShell:
