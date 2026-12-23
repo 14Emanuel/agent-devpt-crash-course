@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field # sort of data validation import
 
 # Fields: required text fields that the agent can't omit else an error will be thrown
 
-class EmailContent(BaseModel):
+class EmailContent(BaseModel): # BaseModel is a sub-class
     subject: str = Field(
         description = "The subject line of the email. Should be concise and descriptictive."
     )
@@ -60,5 +60,6 @@ root_agent = LlmAgent(
 
         DO NOT include any explanations or additional text outside the JSON response.
     """,
+    output_schema = EmailContent, # output schema point to the output EmailContent class that we initialized earlier
     output_key = "email",
 )
