@@ -5,8 +5,13 @@
 from google.adk.agents import LlmAgent
 from pydantic import BaseModel, Field # sort of data validation import
 
+
+
 # baseModel: Defines the schema and handles parsing/serialization
 # Field : Adds constraints, defaults, and schema metadata
+# So both BaseModel and Field are imports from pydantic module/lib
+
+# instead of a messy piece of text block this forces the agents to use JSON format for Output
 
 #---- Define Output Schema ---
 
@@ -14,9 +19,14 @@ from pydantic import BaseModel, Field # sort of data validation import
 # This code defines a Pydantic data model named EmailContent: used mostly to structure and validate the email data
 # Most comnonly for LLM structured outputs
 
+# creates a data blueprint named "EmailContent" by inheriting pydantic BaseModel
+# template for how ai organizes its response according your application formatting...
+
+# Fields: required text fields that the agent can't omit else an error will be thrown
+
 class EmailContent(BaseModel):
     subject: str = Field(
-        description = "The subject line of the email. Should be concise and description."
+        description = "The subject line of the email. Should be concise and descriptictive."
     )
     body: str = Field(
         description = "The main content of the email. Should be well-formatted with proper greeting, paragraphs, and signature."
@@ -28,7 +38,7 @@ root_agent = LlmAgent(
     name='email_agent',
     description='Generates professional emails with structured subject and body',
     instruction="""
-                    You are an Email Generation Assistant.
+        You are an Email Generation Assistant.
         Your task is to generate a professional email based on the user's request.
 
         GUIDELINES:
