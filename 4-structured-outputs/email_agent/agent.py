@@ -1,8 +1,8 @@
 # --- Import Dependencies...
 
-# from google.adk.agents.llm_agent import Agent
+from google.adk.agents.llm_agent import Agent
 
-from google.adk.agents import LlmAgent
+# from google.adk.agents import LlmAgent
 from pydantic import BaseModel, Field # sort of data validation import
 
 
@@ -37,7 +37,8 @@ class EmailContent(BaseModel): # BaseModel is a sub-class
     )
 
 # --- Create Email Generator Agent ----
-root_agent = LlmAgent(
+# root_agent = LlmAgent(
+root_agent = Agent(
     model='gemini-robotics-er-2-preview',
     name='email_agent',
     description='Generates professional emails with structured subject and body',
