@@ -11,7 +11,8 @@ from pydantic import BaseModel, Field # sort of data validation import
 #---- Define Output Schema ---
 
 
-# This code defines a Pydantic data model named EmailContent
+# This code defines a Pydantic data model named EmailContent: used mostly to structure and validate the email data
+# Most comnonly for LLM structured outputs
 
 class EmailContent(BaseModel):
     subject: str = Field(
