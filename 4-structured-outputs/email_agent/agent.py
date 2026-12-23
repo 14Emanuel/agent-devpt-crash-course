@@ -24,6 +24,10 @@ from pydantic import BaseModel, Field # sort of data validation import
 
 # Fields: required text fields that the agent can't omit else an error will be thrown
 
+#KEY TAKE AWAY: 
+## BaseModel provide the blueprint/containter, the entire shema structure
+## while the Fields represent the individual items(fields) in the BaseModel
+
 class EmailContent(BaseModel): # BaseModel is a sub-class
     subject: str = Field(
         description = "The subject line of the email. Should be concise and descriptictive."
@@ -37,6 +41,7 @@ root_agent = LlmAgent(
     model='gemini-robotics-er-2-preview',
     name='email_agent',
     description='Generates professional emails with structured subject and body',
+
     instruction="""
         You are an Email Generation Assistant.
         Your task is to generate a professional email based on the user's request.
