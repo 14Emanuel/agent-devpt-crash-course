@@ -137,4 +137,4 @@ runner = Runner(
 ## Additional Resources
 
 - [Google ADK Sessions Documentation](https://google.github.io/adk-docs/sessions/session/)
-- [State Management in ADK](https://google.github.io/adk-docs/sessions/state/)d
+- [State Management in ADK](https://google.github.io/adk-docs/sessions/state/)
