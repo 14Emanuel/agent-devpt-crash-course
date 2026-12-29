@@ -1,4 +1,12 @@
+"""basic_stateful_session.py file: it's a script that demonstrates how to create, run and ...
+inspect a stateful session using Google ADK """ 
+
+# main function : to give question_answering_agent access to pre-existing user context(state) 
+                # so it can answer questions personlized to the user
+ 
 import uuid
+# uuid - universal unique identifier
+## built-in standard library module for generating and parsing RFC 9562 UUIDs
 
 from dotenv import load_dotenv
 from google.adk.runners import Runner
