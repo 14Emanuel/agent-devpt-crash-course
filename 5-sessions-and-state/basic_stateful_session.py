@@ -4,14 +4,22 @@ inspect a stateful session using Google ADK """
 # main function : to give question_answering_agent access to pre-existing user context(state) 
                 # so it can answer questions personlized to the user
  
-## 1. import Dependencies...
+### 1. import Dependencies...
 import uuid
 # uuid - universal unique identifier
 ## built-in standard library module for generating and parsing RFC 9562 UUIDs
+## role: it creates a unique SESSION_ID so that each conversation session is distinct and doesn't collide with another user/session runs
 
-import uuid
-from dotenv import load_dotenv
-from google.adk.runners import Runner
+
+from dotenv import load_dotenv 
+## reads key-value pairs from local .env file and loads them into your environment variable (os.environ)
+## calling load_dotenv() securely loads sensitive configuration values e.g your Google Gemini API KEY - without hardcoding them directly into the python script
+
+from google.adk.runners import Runner 
+# this is the code orchestration(execution) engine that runs the ADK agents
+## role: it connect our agent (question_answering_agent), our application name and our session service together
+## when you call runner.run(...), it handles sending the user message to the model, fetching the session state, and yielding response events
+
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from question_answering_agent import question_answering_agent
