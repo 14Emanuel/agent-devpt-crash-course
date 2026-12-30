@@ -4,10 +4,12 @@ inspect a stateful session using Google ADK """
 # main function : to give question_answering_agent access to pre-existing user context(state) 
                 # so it can answer questions personlized to the user
  
+## 1. import Dependencies...
 import uuid
 # uuid - universal unique identifier
 ## built-in standard library module for generating and parsing RFC 9562 UUIDs
 
+import uuid
 from dotenv import load_dotenv
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
@@ -16,7 +18,7 @@ from question_answering_agent import question_answering_agent
 
 load_dotenv()
 
-# Create a new session service to store state
+# Create a new session service to store state (initializes session storage)
 session_service_stateful = InMemorySessionService()
 
 
