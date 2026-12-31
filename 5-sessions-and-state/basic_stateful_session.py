@@ -17,10 +17,15 @@ from dotenv import load_dotenv
 
 from google.adk.runners import Runner 
 # this is the code orchestration(execution) engine that runs the ADK agents
-## role: it connect our agent (question_answering_agent), our application name and our session service together
+## role: it connects our agent (question_answering_agent), our application name and our session service together
 ## when you call runner.run(...), it handles sending the user message to the model, fetching the session state, and yielding response events
 
 from google.adk.sessions import InMemorySessionService
+# this is in-memory session storage service provided by google ADK
+## it stores conversation sessions, events, and state dictionaries directly in your computer's RAM(Not a persisten Storage)
+'''role: session management: it handles creating, retrieving (get_session), and tracking stateful session data like
+'initial_state' during the scripts's run-once the script exits, this memory is cleared
+'''
 from google.genai import types
 from question_answering_agent import question_answering_agent
 
